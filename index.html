@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burning Witnesses - Worship & Rhema Ministries</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom scrollbar for chat and lists */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Chat Theme Wallpaper Styles */
+        .theme-classic {
+            background-color: #f0f4f8;
+            background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+            background-size: 16px 16px;
+        }
+        .theme-ember {
+            background-color: #fff7ed;
+            background-image: radial-gradient(#fdba74 0.8px, transparent 0.8px);
+            background-size: 18px 18px;
+        }
+        .theme-emerald {
+            background-color: #ecfdf5;
+            background-image: radial-gradient(#6ee7b7 0.8px, transparent 0.8px);
+            background-size: 18px 18px;
+        }
+        .theme-midnight {
+            background-color: #0f172a;
+            background-image: radial-gradient(#334155 0.9px, transparent 0.9px);
+            background-size: 18px 18px;
+        }
+        .theme-royal {
+            background-color: #f5f3ff;
+            background-image: radial-gradient(#c4b5fd 0.8px, transparent 0.8px);
+            background-size: 18px 18px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Header / Branding -->
+    <header class="bg-gradient-to-r from-orange-700 via-amber-600 to-rose-700 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 rounded-2xl bg-black overflow-hidden flex items-center justify-center shadow-md border border-amber-300/60 shrink-0">
+                    <img src="1001483631.png" alt="Burning Witnesses Logo" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/88x88/000000/f59e0b?text=BW';">
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Burning Witnesses</h1>
+                    <p class="text-[11px] sm:text-xs text-orange-100 font-medium">Founder: Sir Fortune, Assistant Pastor &bull; Worship & Rhema Ministries</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="openModal('themeModal')" class="text-xs bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-1.5 rounded-full transition flex items-center gap-1.5" title="Change Chat Theme">
+                    <i class="fa-solid fa-palette text-amber-200"></i>
+                    <span class="hidden sm:inline">Theme</span>
+                </button>
+                <button onclick="openModal('adminToggleModal')" id="roleBadge" class="text-xs bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-1.5 rounded-full transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-user text-amber-200"></i>
+                    <span id="currentRoleText">Member</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs (Simple WhatsApp-like Bottom/Top Bar with Distinct Icons) -->
+        <nav class="bg-orange-950/35 border-t border-white/15 overflow-x-auto no-scrollbar">
+            <div class="max-w-7xl mx-auto px-2 sm:px-6 flex space-x-1 sm:space-x-2 py-2 min-w-max">
+                <button onclick="switchTab('chat')" id="tab-chat" class="tab-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-message"></i> Chats
+                </button>
+                <button onclick="switchTab('announcements')" id="tab-announcements" class="tab-btn text-orange-50 hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-bell"></i> Updates
+                </button>
+                <button onclick="switchTab('souls')" id="tab-souls" class="tab-btn text-orange-50 hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-heart-circle-check"></i> Souls
+                </button>
+                <button onclick="switchTab('members')" id="tab-members" class="tab-btn text-orange-50 hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-users"></i> Joined
+                    <span class="bg-white text-orange-700 text-[10px] font-bold px-1.5 py-0.5 rounded-full" id="newMemberBadge">2</span>
+                </button>
+                <button onclick="switchTab('teachings')" id="tab-teachings" class="tab-btn text-orange-50 hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-scroll"></i> Teachings
+                </button>
+                <button onclick="switchTab('media')" id="tab-media" class="tab-btn text-orange-50 hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-clapperboard"></i> Media
+                </button>
+                <button onclick="switchTab('gallery')" id="tab-gallery" class="tab-btn text-orange-50 hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-images"></i> Photos
+                </button>
+                <button onclick="switchTab('donations')" id="tab-donations" class="tab-btn text-orange-50 hover:bg-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-hand-holding-dollar"></i> Donations
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5">
+
+        <!-- Notification Banner / Toast -->
+        <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 fade-in">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toastMessage">Action completed!</span>
+        </div>
+
+        <!-- 1. CHATTING SECTION (WhatsApp-style Messenger) -->
+        <section id="section-chat" class="tab-content fade-in">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden flex flex-col h-[76vh]">
+                <div class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-10 h-10 rounded-full bg-black overflow-hidden border border-amber-400/70 shrink-0 shadow-sm">
+                            <img src="1001483631.png" alt="Burning Witnesses" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/80x80/000000/f59e0b?text=BW';">
+                        </div>
+                        <div class="min-w-0">
+                            <h2 class="font-bold text-slate-800 text-sm sm:text-base leading-tight truncate">Burning Witnesses</h2>
+                            <p class="text-[11px] text-emerald-600 font-medium truncate">Sir Fortune &amp; 48 youths online</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                        <button onclick="startCall('video')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 transition flex items-center justify-center" title="Video Call">
+                            <i class="fa-solid fa-video text-sm"></i>
+                        </button>
+                        <button onclick="startCall('voice')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-700 transition flex items-center justify-center" title="Voice Call">
+                            <i class="fa-solid fa-phone text-sm"></i>
+                        </button>
+                        <button onclick="openModal('themeModal')" class="w-9 h-9 rounded-full bg-orange-50 hover:bg-orange-100 text-orange-700 transition flex items-center justify-center" title="Chat Theme">
+                            <i class="fa-solid fa-swatchbook text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages List -->
+                <div id="chatMessages" class="flex-1 overflow-y-auto p-3 sm:p-5 space-y-3 theme-classic transition-all duration-300">
+                    <!-- Messages injected by JS -->
+                </div>
+
+                <!-- Sticker Picker Popover -->
+                <div id="stickerPicker" class="hidden border-t border-slate-200 bg-slate-50 px-3 py-2.5 flex items-center gap-2 overflow-x-auto">
+                    <button type="button" onclick="sendSticker('🔥', 'On Fire For God')" class="shrink-0 bg-white border border-slate-200 hover:border-orange-400 rounded-2xl px-3 py-2 text-2xl transition flex flex-col items-center">
+                        <span>🔥</span><span class="text-[10px] font-bold text-slate-600">Fire</span>
+                    </button>
+                    <button type="button" onclick="sendSticker('🙏', 'Praying Together')" class="shrink-0 bg-white border border-slate-200 hover:border-orange-400 rounded-2xl px-3 py-2 text-2xl transition flex flex-col items-center">
+                        <span>🙏</span><span class="text-[10px] font-bold text-slate-600">Pray</span>
+                    </button>
+                    <button type="button" onclick="sendSticker('🙌', 'Hallelujah!')" class="shrink-0 bg-white border border-slate-200 hover:border-orange-400 rounded-2xl px-3 py-2 text-2xl transition flex flex-col items-center">
+                        <span>🙌</span><span class="text-[10px] font-bold text-slate-600">Praise</span>
+                    </button>
+                    <button type="button" onclick="sendSticker('📖', 'Read The Word')" class="shrink-0 bg-white border border-slate-200 hover:border-orange-400 rounded-2xl px-3 py-2 text-2xl transition flex flex-col items-center">
+                        <span>📖</span><span class="text-[10px] font-bold text-slate-600">Word</span>
+                    </button>
+                    <button type="button" onclick="sendSticker('✝️', 'Amen!')" class="shrink-0 bg-white border border-slate-200 hover:border-orange-400 rounded-2xl px-3 py-2 text-2xl transition flex flex-col items-center">
+                        <span>✝️</span><span class="text-[10px] font-bold text-slate-600">Amen</span>
+                    </button>
+                    <button type="button" onclick="sendSticker('🕊️', 'Holy Spirit')" class="shrink-0 bg-white border border-slate-200 hover:border-orange-400 rounded-2xl px-3 py-2 text-2xl transition flex flex-col items-center">
+                        <span>🕊️</span><span class="text-[10px] font-bold text-slate-600">Spirit</span>
+                    </button>
+                </div>
+
+                <!-- Voice Recording Banner -->
+                <div id="recordingBanner" class="hidden bg-rose-50 border-t border-rose-200 px-4 py-2 flex items-center justify-between text-xs font-semibold text-rose-700">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-pulse"></span>
+                        <span>Recording voice note... <span id="recordingTimer">0:00</span></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="cancelVoiceNote()" class="text-slate-500 hover:text-slate-700 px-2 py-1">Cancel</button>
+                        <button type="button" onclick="stopAndSendVoiceNote()" class="bg-rose-600 text-white px-3 py-1 rounded-full">Send</button>
+                    </div>
+                </div>
+
+                <!-- Hidden file inputs for Document & Photo attachments -->
+                <input type="file" id="chatDocInput" class="hidden" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx,.xls,.xlsx" onchange="handleChatAttachment(event, 'document')">
+                <input type="file" id="chatPhotoInput" class="hidden" accept="image/*" onchange="handleChatAttachment(event, 'photo')">
+
+                <!-- Chat Input (WhatsApp-style composer) -->
+                <form id="chatForm" onsubmit="sendChatMessage(event)" class="p-2.5 sm:p-3 bg-white border-t border-slate-200 flex items-center gap-1.5 sm:gap-2">
+                    <button type="button" onclick="toggleStickerPicker()" class="w-9 h-9 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 transition" title="Stickers">
+                        <i class="fa-regular fa-face-smile text-lg"></i>
+                    </button>
+                    <input type="text" id="chatInput" placeholder="Message" class="flex-1 bg-slate-100 border-0 rounded-full px-4 py-2.5 text-sm focus:ring-2 focus:ring-orange-500 focus:bg-white outline-none transition">
+                    <button type="button" onclick="document.getElementById('chatDocInput').click()" class="w-9 h-9 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 transition" title="Attach Document">
+                        <i class="fa-solid fa-paperclip text-base"></i>
+                    </button>
+                    <button type="button" onclick="document.getElementById('chatPhotoInput').click()" class="w-9 h-9 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center shrink-0 transition" title="Upload Photo">
+                        <i class="fa-solid fa-camera text-base"></i>
+                    </button>
+                    <button type="button" onclick="toggleVoiceNoteRecording()" id="micBtn" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-600 flex items-center justify-center shrink-0 transition" title="Record Voice Note">
+                        <i class="fa-solid fa-microphone text-sm"></i>
+                    </button>
+                    <button type="submit" id="chatSendBtn" class="bg-orange-600 hover:bg-orange-700 text-white w-10 h-10 rounded-full font-semibold shadow-md transition flex items-center justify-center shrink-0" title="Send message">
+                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. ANNOUNCEMENTS SECTION (Admin Only Posting) -->
+        <section id="section-announcements" class="tab-content hidden fade-in space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-3xl shadow-sm border border-slate-200">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-amber-500"></i> Announcements & Prayer Dates
+                    </h2>
+                    <p class="text-sm text-slate-500">Official updates from Pastor Fortune Lungu & Admins</p>
+                </div>
+                <button id="postAnnouncementBtn" onclick="openModal('announcementModal')" class="hidden bg-blue-800 hover:bg-blue-900 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow transition flex items-center gap-2 w-fit">
+                    <i class="fa-solid fa-plus"></i> Post Update
+                </button>
+            </div>
+
+            <div id="announcementsList" class="space-y-4">
+                <!-- Announcements injected by JS -->
+            </div>
+        </section>
+
+        <!-- 3. SOUL WINNING TICKING SECTION -->
+        <section id="section-souls" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white p-6 rounded-3xl shadow-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="bg-amber-400 text-blue-950 text-xs font-extrabold uppercase px-2.5 py-1 rounded-full tracking-wide">Monthly Outreach</span>
+                        <h2 class="text-2xl font-extrabold mt-2">Soul Winning Tracker</h2>
+                        <p class="text-blue-200 text-sm mt-1">Tick your name if you have won a soul for Christ this month (December 2026).</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center min-w-[130px]">
+                        <div class="text-3xl font-extrabold text-amber-300" id="totalSoulsTicked">0</div>
+                        <div class="text-xs text-blue-100 font-medium">Youths Reached Souls</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+                <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                    <input type="text" id="soulMemberName" placeholder="Add your name to the list..." class="flex-1 bg-slate-100 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-600">
+                    <button onclick="addSoulTrackerMember()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-check"></i> Add & Tick Myself
+                    </button>
+                </div>
+
+                <div id="soulTrackerList" class="divide-y divide-slate-100">
+                    <!-- Soul tracker items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. NEW MEMBERS NOTIFICATION SECTION -->
+        <section id="section-members" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-user-plus text-blue-700"></i> New Member Notices
+                    </h2>
+                    <p class="text-sm text-slate-500">Welcome new youths joining Sinda Youths Shall Pray!</p>
+                </div>
+                <button onclick="openModal('joinMemberModal')" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow transition flex items-center gap-2 w-fit">
+                    <i class="fa-solid fa-hand-holding-heart"></i> Register New Member
+                </button>
+            </div>
+
+            <div id="newMembersList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- New member cards injected by JS -->
+            </div>
+        </section>
+
+        <!-- 5. TEACHINGS & VISION SECTION -->
+        <section id="section-teachings" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 text-center">
+                <span class="inline-block bg-orange-100 text-orange-800 text-xs font-bold uppercase px-3 py-1 rounded-full mb-3">About Burning Witnesses</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Why Burning Witnesses?</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto mt-3 leading-relaxed">
+                    Founded by <strong>Sir Fortune, Assistant Pastor</strong> of <strong>Worship and Rhema Ministries</strong> in Sinda, Zambia, Burning Witnesses raises a generation of young believers who are hungry for more of God—grounded in prayer, fasting, and the Word.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 hover:border-blue-300 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-hands-praying"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Why Youths Should Pray</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Youth is the season of strength and destiny-shaping decisions. Prayer invites God's direction, protects you from worldly traps, builds spiritual sensitivity, and empowers you to fulfill your calling while you are still young (Ecclesiastes 12:1).
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 hover:border-amber-300 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Why Fast?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Fasting silences the desires of the flesh so your spirit can hear God clearly. It brings breakthrough in stubborn situations, deepens humility, and sharpens your hunger for His presence above physical comfort.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 hover:border-emerald-300 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Why Study the Word?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        The Word of God is the lamp to our feet and the sword of the Spirit. Without the Word, zeal has no foundation. Studying Scripture renews your mind, gives you faith, and equips you to teach and win souls accurately.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 hover:border-indigo-300 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Why Fast & Pray for Long?</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Deep intimacy with God takes time. Extended prayer charges and longer fasts break heavy spiritual resistance, shift atmospheres over Sinda and Zambia, and transform your character so you carry lasting spiritual fire.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. VIDEOS & AUDIOS UPLOAD SECTION -->
+        <section id="section-media" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-photo-film text-purple-600"></i> Videos & Audio Teachings
+                    </h2>
+                    <p class="text-sm text-slate-500">Upload and listen to sermons, prayer charges & worship moments</p>
+                </div>
+                <button onclick="openModal('mediaUploadModal')" class="bg-purple-700 hover:bg-purple-800 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow transition flex items-center gap-2 w-fit">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload Video / Audio
+                </button>
+            </div>
+
+            <div id="mediaGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Media items injected by JS -->
+            </div>
+        </section>
+
+        <!-- 7. MEETING PHOTOS GALLERY SECTION -->
+        <section id="section-gallery" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-camera text-rose-600"></i> Meeting Photos Gallery
+                    </h2>
+                    <p class="text-sm text-slate-500">Capturing memories from our prayer charges and youth fellowships</p>
+                </div>
+                <button onclick="openModal('photoUploadModal')" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold shadow transition flex items-center gap-2 w-fit">
+                    <i class="fa-solid fa-image"></i> Upload Meeting Photo
+                </button>
+            </div>
+
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- Photos injected by JS -->
+            </div>
+        </section>
+
+        <!-- 8. DONATIONS SECTION -->
+        <section id="section-donations" class="tab-content hidden fade-in space-y-5">
+            <div class="bg-gradient-to-br from-emerald-700 via-teal-700 to-slate-900 text-white p-6 rounded-3xl shadow-md">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold uppercase px-2.5 py-1 rounded-full tracking-wide">Support The Ministry</span>
+                <h2 class="text-2xl font-extrabold mt-2">Burning Witnesses Donations</h2>
+                <p class="text-emerald-100 text-sm mt-1 max-w-2xl">
+                    Partner with Sir Fortune &amp; Worship and Rhema Ministries to support youth outreaches, soul winning, prayer charges, and equipment in Sinda, Zambia.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-full">Airtel Money</span>
+                        <h3 class="font-bold text-slate-900 text-lg mt-2">+260 97 000 0000</h3>
+                        <p class="text-xs text-slate-500 mt-1">Name: Worship &amp; Rhema Ministries (Sir Fortune)</p>
+                    </div>
+                    <button onclick="copyDonationNumber('+260970000000', 'Airtel Money')" class="mt-4 w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i> Copy Number
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">MTN MoMo</span>
+                        <h3 class="font-bold text-slate-900 text-lg mt-2">+260 96 000 0000</h3>
+                        <p class="text-xs text-slate-500 mt-1">Name: Worship &amp; Rhema Ministries (Sir Fortune)</p>
+                    </div>
+                    <button onclick="copyDonationNumber('+260960000000', 'MTN MoMo')" class="mt-4 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-semibold transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i> Copy Number
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">Zamtel Kwacha</span>
+                        <h3 class="font-bold text-slate-900 text-lg mt-2">+260 95 000 0000</h3>
+                        <p class="text-xs text-slate-500 mt-1">Name: Worship &amp; Rhema Ministries (Sir Fortune)</p>
+                    </div>
+                    <button onclick="copyDonationNumber('+260950000000', 'Zamtel Kwacha')" class="mt-4 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-copy"></i> Copy Number
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <h3 class="font-bold text-slate-900 text-base mb-1">Record Your Seed / Pledge</h3>
+                <p class="text-xs text-slate-500 mb-4">Let the admin team know you gave or pledged for the ministry.</p>
+                <form onsubmit="recordDonation(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <input type="text" id="donorName" placeholder="Your Name" required class="bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-600">
+                    <input type="number" id="donorAmount" placeholder="Amount (ZMW)" min="1" required class="bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-600">
+                    <select id="donorPurpose" class="bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-emerald-600">
+                        <option value="Tithe">Tithe</option>
+                        <option value="Offering">Offering</option>
+                        <option value="Youth Outreach">Youth Outreach</option>
+                        <option value="Prayer Charge">Prayer Charge</option>
+                    </select>
+                    <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl px-4 py-2.5 text-sm font-semibold transition">
+                        Submit Pledge
+                    </button>
+                </form>
+                <div id="donationsList" class="mt-5 divide-y divide-slate-100">
+                    <!-- Donations injected by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODALS -->
+
+    <!-- Voice / Video Call Modal -->
+    <div id="callModal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-slate-900 to-black border border-white/10 rounded-3xl max-w-sm w-full p-8 text-center text-white shadow-2xl fade-in">
+            <div class="w-24 h-24 rounded-full overflow-hidden mx-auto border-4 border-amber-400 shadow-lg mb-4 bg-black">
+                <img src="1001483631.png" alt="Burning Witnesses" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/160x160/000000/f59e0b?text=BW';">
+            </div>
+            <h3 class="text-xl font-extrabold">Burning Witnesses</h3>
+            <p id="callTypeLabel" class="text-sm text-emerald-400 font-medium mt-1">Voice Call &bull; Calling...</p>
+            <p class="text-xs text-slate-400 mt-1" id="callTimer">00:00</p>
+            <div class="mt-8 flex items-center justify-center gap-5">
+                <button onclick="toggleCallMute(this)" class="w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" title="Mute">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <button onclick="endCall()" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 flex items-center justify-center shadow-lg transition" title="End Call">
+                    <i class="fa-solid fa-phone-slash text-lg"></i>
+                </button>
+                <button onclick="toggleCallSpeaker(this)" class="w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" title="Speaker">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Theme Picker Modal -->
+    <div id="themeModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-palette text-orange-600"></i> Chat Theme
+                </h3>
+                <button onclick="closeModal('themeModal')" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Choose a wallpaper and message bubble color for the Burning Witnesses chat room.</p>
+            <div class="grid grid-cols-1 gap-2.5">
+                <button onclick="setChatTheme('classic')" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 hover:border-blue-500 transition">
+                    <span class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-blue-700 border-2 border-white shadow"></span>
+                        <span class="font-semibold text-sm text-slate-800">Classic Sky</span>
+                    </span>
+                    <i class="fa-solid fa-check text-blue-600 hidden theme-check" id="check-classic"></i>
+                </button>
+                <button onclick="setChatTheme('ember')" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 hover:border-orange-500 transition">
+                    <span class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-orange-600 border-2 border-white shadow"></span>
+                        <span class="font-semibold text-sm text-slate-800">Burning Ember</span>
+                    </span>
+                    <i class="fa-solid fa-check text-orange-600 hidden theme-check" id="check-ember"></i>
+                </button>
+                <button onclick="setChatTheme('emerald')" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 hover:border-emerald-500 transition">
+                    <span class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-emerald-600 border-2 border-white shadow"></span>
+                        <span class="font-semibold text-sm text-slate-800">Fresh Grace (Green)</span>
+                    </span>
+                    <i class="fa-solid fa-check text-emerald-600 hidden theme-check" id="check-emerald"></i>
+                </button>
+                <button onclick="setChatTheme('royal')" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 hover:border-purple-500 transition">
+                    <span class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-purple-700 border-2 border-white shadow"></span>
+                        <span class="font-semibold text-sm text-slate-800">Royal Rhema</span>
+                    </span>
+                    <i class="fa-solid fa-check text-purple-600 hidden theme-check" id="check-royal"></i>
+                </button>
+                <button onclick="setChatTheme('midnight')" class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 hover:border-slate-700 transition">
+                    <span class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-slate-900 border-2 border-white shadow"></span>
+                        <span class="font-semibold text-sm text-slate-800">Night Prayer (Dark)</span>
+                    </span>
+                    <i class="fa-solid fa-check text-slate-800 hidden theme-check" id="check-midnight"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin / Member Role Toggle Modal -->
+    <div id="adminToggleModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Switch App Role</h3>
+            <p class="text-sm text-slate-500 mb-5">Admin mode lets Pastor Fortune Lungu & leaders post official announcements and prayer dates.</p>
+            <div class="space-y-3">
+                <button onclick="setRole('member')" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-sm text-slate-800 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-user"></i> Member View
+                </button>
+                <button onclick="setRole('admin')" class="w-full py-3 rounded-xl bg-blue-800 hover:bg-blue-900 font-semibold text-sm text-white transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-300"></i> Admin View (Pastor Fortune)
+                </button>
+            </div>
+            <button onclick="closeModal('adminToggleModal')" class="mt-4 w-full text-xs text-slate-400 hover:text-slate-600 font-medium">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Post Announcement Modal -->
+    <div id="announcementModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <h3 class="text-lg font-bold text-slate-900 mb-4">Post Official Announcement</h3>
+            <form onsubmit="addAnnouncement(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Title</label>
+                    <input type="text" id="annTitle" placeholder="e.g., 3 Days Dry Fasting" required class="w-full mt-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Category</label>
+                    <select id="annCategory" class="w-full mt-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-600">
+                        <option value="Fasting Program">Fasting Program</option>
+                        <option value="Prayer Charge">Prayer Charge</option>
+                        <option value="General Update">General Update</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Date / Time</label>
+                    <input type="text" id="annDate" placeholder="e.g., Jan 4–6, 2027 • 18:00 CAT" required class="w-full mt-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Message Details</label>
+                    <textarea id="annBody" rows="3" placeholder="Write announcement details..." required class="w-full mt-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeModal('announcementModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-800 text-white font-semibold text-sm shadow">Publish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register New Member Modal -->
+    <div id="joinMemberModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <h3 class="text-lg font-bold text-slate-900 mb-4">Welcome a New Youth</h3>
+            <form onsubmit="addNewMember(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Full Name</label>
+                    <input type="text" id="memberNameInput" placeholder="e.g., Mutale Banda" required class="w-full mt-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Area / Location in Sinda</label>
+                    <input type="text" id="memberAreaInput" placeholder="e.g., Sinda Town Centre" required class="w-full mt-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeModal('joinMemberModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-white font-semibold text-sm shadow">Notify Group</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Media Upload Modal (Video / Audio) -->
+    <div id="mediaUploadModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <h3 class="text-lg font-bold text-slate-900 mb-4">Upload Video or Audio</h3>
+            <form onsubmit="uploadMedia(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Title</label>
+                    <input type="text" id="mediaTitle" placeholder="e.g., Midnight Prayer Charge" required class="w-full mt-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-600">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Type</label>
+                    <select id="mediaType" class="w-full mt-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple-600">
+                        <option value="audio">Audio Sermon / Teaching</option>
+                        <option value="video">Video Clip</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Select File (Audio or Video)</label>
+                    <input type="file" id="mediaFile" accept="audio/*,video/*" required class="w-full mt-1 text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeModal('mediaUploadModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-purple-700 text-white font-semibold text-sm shadow">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Photo Upload Modal -->
+    <div id="photoUploadModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in">
+            <h3 class="text-lg font-bold text-slate-900 mb-4">Upload Meeting Photo</h3>
+            <form onsubmit="uploadMeetingPhoto(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Caption / Event Name</label>
+                    <input type="text" id="photoCaption" placeholder="e.g., Friday Night Prayer Charge" required class="w-full mt-1 bg-slate-100 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">Choose Photo</label>
+                    <input type="file" id="photoFile" accept="image/*" required class="w-full mt-1 text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-rose-50 file:text-rose-700 hover:file:bg-rose-100">
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeModal('photoUploadModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-semibold text-sm shadow">Post Photo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- State ---
+        let currentRole = 'member';
+        let currentTheme = 'ember';
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordingInterval = null;
+        let recordingSeconds = 0;
+        let callInterval = null;
+        let callSeconds = 0;
+
+        const themeConfig = {
+            classic: { bgClass: 'theme-classic', selfBubble: 'bg-blue-700 text-white', sendBtn: 'bg-blue-700 hover:bg-blue-800', name: 'Classic Sky' },
+            ember: { bgClass: 'theme-ember', selfBubble: 'bg-orange-600 text-white', sendBtn: 'bg-orange-600 hover:bg-orange-700', name: 'Burning Ember' },
+            emerald: { bgClass: 'theme-emerald', selfBubble: 'bg-emerald-600 text-white', sendBtn: 'bg-emerald-600 hover:bg-emerald-700', name: 'Fresh Grace' },
+            royal: { bgClass: 'theme-royal', selfBubble: 'bg-purple-700 text-white', sendBtn: 'bg-purple-700 hover:bg-purple-800', name: 'Royal Rhema' },
+            midnight: { bgClass: 'theme-midnight', selfBubble: 'bg-amber-500 text-slate-950 font-medium', sendBtn: 'bg-amber-500 hover:bg-amber-600 text-slate-950', name: 'Night Prayer' }
+        };
+
+        let chatMessages = [
+            { sender: 'Sir Fortune', type: 'text', text: 'Praise the Lord Burning Witnesses! Remember our heart cry: we must stay hungry for more of God. How is your prayer life this week?', time: '10:15 AM', isSelf: false, isAdmin: true },
+            { sender: 'Mwamba Phiri', type: 'sticker', sticker: '🔥', text: 'On Fire For God', time: '10:17 AM', isSelf: false, isAdmin: false }
+        ];
+
+        let announcements = [
+            {
+                title: '7 Days New Year Fasting & Prayer',
+                category: 'Fasting Program',
+                date: 'January 4–10, 2027 • 18:00 CAT',
+                body: 'All Sinda youths are invited to start the new year on fire! We will gather daily at Worship and Rhema Ministries for corporate evening prayers.',
+                author: 'Sir Fortune, Assistant Pastor'
+            },
+            {
+                title: 'Overnight Prayer Charge (Kesha)',
+                category: 'Prayer Charge',
+                date: 'January 15, 2027 • 21:00 – 04:00 CAT',
+                body: 'Theme: "Fire on the Altar". Come expectant for deliverance, wisdom, and a fresh outpouring of the Holy Spirit.',
+                author: 'Sir Fortune, Assistant Pastor'
+            }
+        ];
+
+        let soulTracker = [
+            { id: 1, name: 'Sir Fortune', wonSoul: true, note: '3 souls won at Sinda market outreach' },
+            { id: 2, name: 'Mwamba Phiri', wonSoul: true, note: '1 soul won (friend from school)' },
+            { id: 3, name: 'Chisomo Zulu', wonSoul: false, note: 'Praying and witnessing this week' },
+            { id: 4, name: 'Kelvin Tembo', wonSoul: true, note: '2 souls won during home visitation' }
+        ];
+
+        let newMembers = [
+            { name: 'Thandiwe Banda', area: 'Sinda Town Centre', date: 'Joined Today' },
+            { name: 'Joseph Mwanza', area: 'Nyanje Road', date: 'Joined Yesterday' }
+        ];
+
+        let mediaItems = [
+            { title: 'Why Youths Must Pray Long', type: 'audio', speaker: 'Sir Fortune, Assistant Pastor', url: '' },
+            { title: 'Highlights: December Youth Prayer Charge', type: 'video', speaker: 'Worship & Rhema Media', url: '' }
+        ];
+
+        let meetingPhotos = [
+            { caption: 'Friday Evening Worship & Prayer', date: 'Dec 18, 2026', url: 'https://placehold.co/600x400/1e3a8a/ffffff?text=Prayer+Charge+Sinda' },
+            { caption: 'Youth Bible Study Session', date: 'Dec 21, 2026', url: 'https://placehold.co/600x400/312e81/ffffff?text=Word+Study+Fellowship' },
+            { caption: 'Sunday Youth Gathering', date: 'Dec 27, 2026', url: 'https://placehold.co/600x400/b45309/ffffff?text=Worship+%26+Rhema+Youths' }
+        ];
+
+        let donations = [
+            { name: 'Mwamba Phiri', amount: 150, purpose: 'Youth Outreach', date: 'Dec 27, 2026' },
+            { name: 'Anonymous Member', amount: 300, purpose: 'Prayer Charge', date: 'Dec 26, 2026' }
+        ];
+
+        // --- Modals & Role Helpers ---
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        }
+
+        function setRole(role) {
+            currentRole = role;
+            const roleText = document.getElementById('currentRoleText');
+            const postBtn = document.getElementById('postAnnouncementBtn');
+            if (role === 'admin') {
+                roleText.textContent = 'Admin (Sir Fortune)';
+                if (postBtn) postBtn.classList.remove('hidden');
+                showToast('Switched to Admin View (Sir Fortune)');
+            } else {
+                roleText.textContent = 'Member';
+                if (postBtn) postBtn.classList.add('hidden');
+                showToast('Switched to Member View');
+            }
+            closeModal('adminToggleModal');
+        }
+
+        // --- Navigation ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-orange-50');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-orange-50');
+        }
+
+        // --- Toast Notification ---
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        // --- 1. Chat Theme Switcher ---
+        function setChatTheme(themeKey) {
+            currentTheme = themeKey;
+            const container = document.getElementById('chatMessages');
+            const sendBtn = document.getElementById('chatSendBtn');
+
+            container.classList.remove('theme-classic', 'theme-ember', 'theme-emerald', 'theme-royal', 'theme-midnight');
+            container.classList.add(themeConfig[themeKey].bgClass);
+
+            sendBtn.className = `${themeConfig[themeKey].sendBtn} text-white w-10 h-10 rounded-full font-semibold shadow-md transition flex items-center justify-center shrink-0`;
+
+            document.querySelectorAll('.theme-check').forEach(el => el.classList.add('hidden'));
+            const activeCheck = document.getElementById(`check-${themeKey}`);
+            if (activeCheck) activeCheck.classList.remove('hidden');
+
+            renderChat();
+            closeModal('themeModal');
+            showToast(`Chat theme changed to ${themeConfig[themeKey].name}!`);
+        }
+
+        // --- Voice / Video Calls ---
+        function startCall(type) {
+            document.getElementById('callTypeLabel').textContent = type === 'video' ? 'Video Call • Connected (Demo)' : 'Voice Call • Connected (Demo)';
+            callSeconds = 0;
+            document.getElementById('callTimer').textContent = '00:00';
+            openModal('callModal');
+            clearInterval(callInterval);
+            callInterval = setInterval(() => {
+                callSeconds++;
+                const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+                const secs = String(callSeconds % 60).padStart(2, '0');
+                document.getElementById('callTimer').textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function endCall() {
+            clearInterval(callInterval);
+            closeModal('callModal');
+            showToast('Call ended');
+        }
+
+        function toggleCallMute(btn) {
+            const icon = btn.querySelector('i');
+            icon.classList.toggle('fa-microphone');
+            icon.classList.toggle('fa-microphone-slash');
+            btn.classList.toggle('bg-amber-500');
+        }
+
+        function toggleCallSpeaker(btn) {
+            btn.classList.toggle('bg-emerald-600');
+        }
+
+        // --- Stickers, Attachments & Voice Notes ---
+        function toggleStickerPicker() {
+            document.getElementById('stickerPicker').classList.toggle('hidden');
+        }
+
+        function getTimeNow() {
+            return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function sendSticker(emoji, label) {
+            chatMessages.push({
+                sender: currentRole === 'admin' ? 'Sir Fortune' : 'You',
+                type: 'sticker',
+                sticker: emoji,
+                text: label,
+                time: getTimeNow(),
+                isSelf: true,
+                isAdmin: currentRole === 'admin'
+            });
+            document.getElementById('stickerPicker').classList.add('hidden');
+            renderChat();
+        }
+
+        function handleChatAttachment(event, kind) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            chatMessages.push({
+                sender: currentRole === 'admin' ? 'Sir Fortune' : 'You',
+                type: kind,
+                fileName: file.name,
+                fileSize: `${Math.max(1, Math.round(file.size / 1024))} KB`,
+                url,
+                time: getTimeNow(),
+                isSelf: true,
+                isAdmin: currentRole === 'admin'
+            });
+            event.target.value = '';
+            renderChat();
+            showToast(kind === 'photo' ? 'Photo sent!' : 'Document attached!');
+        }
+
+        async function toggleVoiceNoteRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                stopAndSendVoiceNote();
+                return;
+            }
+            const banner = document.getElementById('recordingBanner');
+            recordingSeconds = 0;
+            document.getElementById('recordingTimer').textContent = '0:00';
+            banner.classList.remove('hidden');
+            clearInterval(recordingInterval);
+            recordingInterval = setInterval(() => {
+                recordingSeconds++;
+                const mins = Math.floor(recordingSeconds / 60);
+                const secs = String(recordingSeconds % 60).padStart(2, '0');
+                document.getElementById('recordingTimer').textContent = `${mins}:${secs}`;
+            }, 1000);
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const url = URL.createObjectURL(blob);
+                    chatMessages.push({
+                        sender: currentRole === 'admin' ? 'Sir Fortune' : 'You',
+                        type: 'voice',
+                        duration: document.getElementById('recordingTimer').textContent,
+                        url,
+                        time: getTimeNow(),
+                        isSelf: true,
+                        isAdmin: currentRole === 'admin'
+                    });
+                    stream.getTracks().forEach(t => t.stop());
+                    renderChat();
+                };
+                mediaRecorder.start();
+            } catch {
+                // Demo fallback if mic permission is denied or unavailable
+                mediaRecorder = null;
+            }
+        }
+
+        function cancelVoiceNote() {
+            clearInterval(recordingInterval);
+            document.getElementById('recordingBanner').classList.add('hidden');
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.onstop = () => {};
+                mediaRecorder.stop();
+            }
+            mediaRecorder = null;
+        }
+
+        function stopAndSendVoiceNote() {
+            clearInterval(recordingInterval);
+            const dur = document.getElementById('recordingTimer').textContent;
+            document.getElementById('recordingBanner').classList.add('hidden');
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            } else {
+                chatMessages.push({
+                    sender: currentRole === 'admin' ? 'Sir Fortune' : 'You',
+                    type: 'voice',
+                    duration: dur === '0:00' ? '0:04' : dur,
+                    url: '',
+                    time: getTimeNow(),
+                    isSelf: true,
+                    isAdmin: currentRole === 'admin'
+                });
+                renderChat();
+                showToast('Voice note sent!');
+            }
+        }
+
+        // --- 1. Render & Send Chat ---
+        function renderChat() {
+            const container = document.getElementById('chatMessages');
+            const activeTheme = themeConfig[currentTheme];
+            const isDark = currentTheme === 'midnight';
+
+            container.innerHTML = chatMessages.map(m => {
+                let bodyHtml = m.text || '';
+                if (m.type === 'sticker') {
+                    bodyHtml = `<div class="text-5xl leading-none py-1 text-center">${m.sticker}</div><div class="text-[10px] opacity-80 text-center mt-1">${m.text}</div>`;
+                } else if (m.type === 'photo') {
+                    bodyHtml = `<img src="${m.url}" alt="${m.fileName}" class="rounded-xl max-h-56 w-auto object-cover mb-1"><div class="text-[11px] opacity-80">${m.fileName}</div>`;
+                } else if (m.type === 'document') {
+                    bodyHtml = `<a href="${m.url}" download="${m.fileName}" class="flex items-center gap-2.5 bg-black/10 rounded-xl px-3 py-2 hover:bg-black/15 transition">
+                        <i class="fa-solid fa-file-lines text-xl"></i>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold truncate">${m.fileName}</div>
+                            <div class="text-[10px] opacity-75">${m.fileSize} &bull; Tap to download</div>
+                        </div>
+                    </a>`;
+                } else if (m.type === 'voice') {
+                    bodyHtml = m.url
+                        ? `<audio controls class="h-8 max-w-[210px]" src="${m.url}"></audio>`
+                        : `<div class="flex items-center gap-2.5 py-0.5"><i class="fa-solid fa-circle-play text-xl"></i><div class="h-1.5 w-28 bg-current/30 rounded-full"></div><span class="text-[11px] font-semibold">${m.duration}</span></div>`;
+                }
+
+                return `
+                <div class="flex flex-col ${m.isSelf ? 'items-end' : 'items-start'}">
+                    <div class="flex items-center gap-1.5 mb-1 px-1">
+                        <span class="text-[11px] font-bold ${isDark ? 'text-slate-300' : (m.isAdmin ? 'text-orange-700' : 'text-slate-600')}">${m.sender}</span>
+                        ${m.isAdmin ? '<span class="bg-amber-400 text-slate-950 text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase">Founder</span>' : ''}
+                        <span class="text-[10px] ${isDark ? 'text-slate-500' : 'text-slate-400'}">${m.time}</span>
+                    </div>
+                    <div class="max-w-[82%] sm:max-w-[70%] px-3.5 py-2.5 rounded-2xl text-sm shadow-sm ${
+                        m.type === 'sticker'
+                            ? 'bg-transparent shadow-none'
+                            : m.isSelf
+                                ? `${activeTheme.selfBubble} rounded-tr-sm`
+                                : isDark
+                                    ? 'bg-slate-800 border border-slate-700 text-slate-100 rounded-tl-sm'
+                                    : m.isAdmin
+                                        ? 'bg-orange-50 border border-orange-200 text-slate-800 rounded-tl-sm'
+                                        : 'bg-white border border-slate-200 text-slate-800 rounded-tl-sm'
+                    }">
+                        ${bodyHtml}
+                    </div>
+                </div>
+            `;
+            }).join('');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            chatMessages.push({
+                sender: currentRole === 'admin' ? 'Sir Fortune' : 'You',
+                type: 'text',
+                text,
+                time: getTimeNow(),
+                isSelf: true,
+                isAdmin: currentRole === 'admin'
+            });
+
+            input.value = '';
+            renderChat();
+        }
+
+        // --- 2. Render & Add Announcements ---
+        function renderAnnouncements() {
+            const list = document.getElementById('announcementsList');
+            list.innerHTML = announcements.map(a => `
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 hover:shadow-md transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full ${
+                            a.category === 'Fasting Program' ? 'bg-amber-100 text-amber-800' :
+                            a.category === 'Prayer Charge' ? 'bg-indigo-100 text-indigo-800' :
+                            'bg-blue-100 text-blue-800'
+                        }">${a.category}</span>
+                        <span class="text-xs font-semibold text-slate-500 flex items-center gap-1">
+                            <i class="fa-regular fa-calendar"></i> ${a.date}
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">${a.title}</h3>
+                    <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${a.body}</p>
+                    <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-400 font-medium">
+                        Posted by ${a.author}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addAnnouncement(e) {
+            e.preventDefault();
+            announcements.unshift({
+                title: document.getElementById('annTitle').value,
+                category: document.getElementById('annCategory').value,
+                date: document.getElementById('annDate').value,
+                body: document.getElementById('annBody').value,
+                author: 'Sir Fortune, Assistant Pastor'
+            });
+            e.target.reset();
+            closeModal('announcementModal');
+            renderAnnouncements();
+            showToast('Announcement published to all members!');
+        }
+
+        // --- 3. Soul Winning Tracker ---
+        function renderSoulTracker() {
+            const list = document.getElementById('soulTrackerList');
+            const totalTicked = soulTracker.filter(s => s.wonSoul).length;
+            document.getElementById('totalSoulsTicked').textContent = totalTicked;
+
+            list.innerHTML = soulTracker.map(s => `
+                <div class="py-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="toggleSoulTick(${s.id})">
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center border-2 transition ${
+                            s.wonSoul ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white'
+                        }">
+                            ${s.wonSoul ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-slate-800">${s.name}</div>
+                            <div class="text-xs text-slate-500">${s.note}</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full ${
+                        s.wonSoul ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
+                    }">
+                        ${s.wonSoul ? 'Soul Won!' : 'Pending'}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function toggleSoulTick(id) {
+            const member = soulTracker.find(s => s.id === id);
+            if (member) {
+                member.wonSoul = !member.wonSoul;
+                member.note = member.wonSoul ? 'Ticked: Won a soul this month! Hallelujah!' : 'Praying and witnessing this week';
+                renderSoulTracker();
+            }
+        }
+
+        function addSoulTrackerMember() {
+            const nameInput = document.getElementById('soulMemberName');
+            const name = nameInput.value.trim();
+            if (!name) return;
+            soulTracker.unshift({
+                id: Date.now(),
+                name,
+                wonSoul: true,
+                note: 'Won a soul this month! Glory to God!'
+            });
+            nameInput.value = '';
+            renderSoulTracker();
+            showToast('Praise God! Your soul-winning report is ticked.');
+        }
+
+        // --- 4. New Members ---
+        function renderNewMembers() {
+            const list = document.getElementById('newMembersList');
+            document.getElementById('newMemberBadge').textContent = newMembers.length;
+
+            list.innerHTML = newMembers.map(m => `
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="text-xs font-bold text-emerald-600 uppercase tracking-wide">New Member Joined!</div>
+                        <h4 class="font-bold text-slate-900 text-base">${m.name}</h4>
+                        <p class="text-xs text-slate-500"><i class="fa-solid fa-location-dot mr-1"></i>${m.area} &bull; ${m.date}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addNewMember(e) {
+            e.preventDefault();
+            newMembers.unshift({
+                name: document.getElementById('memberNameInput').value,
+                area: document.getElementById('memberAreaInput').value,
+                date: 'Just Now'
+            });
+            e.target.reset();
+            closeModal('joinMemberModal');
+            renderNewMembers();
+            showToast('Welcome notice sent to the group!');
+        }
+
+        // --- 6. Media (Videos & Audios) ---
+        function renderMedia() {
+            const grid = document.getElementById('mediaGrid');
+            grid.innerHTML = mediaItems.map(item => `
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white ${
+                            item.type === 'video' ? 'bg-purple-600' : 'bg-blue-600'
+                        }">
+                            <i class="fa-solid ${item.type === 'video' ? 'fa-video' : 'fa-headphones'}"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">${item.title}</h4>
+                            <p class="text-xs text-slate-500">${item.speaker} &bull; ${item.type.toUpperCase()}</p>
+                        </div>
+                    </div>
+                    ${item.url ? (
+                        item.type === 'video'
+                            ? `<video controls class="w-full rounded-2xl bg-black max-h-56" src="${item.url}"></video>`
+                            : `<audio controls class="w-full mt-2" src="${item.url}"></audio>`
+                    ) : `
+                        <div class="bg-slate-100 rounded-2xl p-4 text-center text-xs text-slate-500">
+                            <i class="fa-solid fa-circle-play text-2xl text-slate-400 mb-1 block"></i>
+                            Sample ministry ${item.type} entry. Upload a real file to play directly here!
+                        </div>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        function uploadMedia(e) {
+            e.preventDefault();
+            const title = document.getElementById('mediaTitle').value;
+            const type = document.getElementById('mediaType').value;
+            const fileInput = document.getElementById('mediaFile');
+            const file = fileInput.files[0];
+
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+
+            mediaItems.unshift({
+                title,
+                type,
+                speaker: currentRole === 'admin' ? 'Pastor Fortune Lungu' : 'Member Upload',
+                url
+            });
+
+            e.target.reset();
+            closeModal('mediaUploadModal');
+            renderMedia();
+            showToast('Media uploaded successfully!');
+        }
+
+        // --- 7. Meeting Photos Gallery ---
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = meetingPhotos.map(p => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-200 group">
+                    <div class="aspect-video overflow-hidden bg-slate-100">
+                        <img src="${p.url}" alt="${p.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x400/1e3a8a/ffffff?text=Sinda+Youths'">
+                    </div>
+                    <div class="p-3.5">
+                        <h4 class="font-bold text-sm text-slate-800">${p.caption}</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">${p.date}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function uploadMeetingPhoto(e) {
+            e.preventDefault();
+            const caption = document.getElementById('photoCaption').value;
+            const file = document.getElementById('photoFile').files[0];
+            if (!file) return;
+
+            const url = URL.createObjectURL(file);
+            meetingPhotos.unshift({
+                caption,
+                date: new Date().toLocaleDateString('en-ZM', { month: 'short', day: 'numeric', year: 'numeric' }),
+                url
+            });
+
+            e.target.reset();
+            closeModal('photoUploadModal');
+            renderGallery();
+            showToast('Meeting photo added to gallery!');
+        }
+
+        // --- 8. Donations ---
+        function copyDonationNumber(num, network) {
+            const temp = document.createElement('textarea');
+            temp.value = num;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`${network} number copied!`);
+        }
+
+        function renderDonations() {
+            const list = document.getElementById('donationsList');
+            if (!list) return;
+            list.innerHTML = donations.map(d => `
+                <div class="py-3 flex items-center justify-between gap-2 text-sm">
+                    <div>
+                        <div class="font-semibold text-slate-800">${d.name}</div>
+                        <div class="text-xs text-slate-500">${d.purpose} &bull; ${d.date}</div>
+                    </div>
+                    <span class="font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full text-xs">ZMW ${d.amount}</span>
+                </div>
+            `).join('');
+        }
+
+        function recordDonation(e) {
+            e.preventDefault();
+            donations.unshift({
+                name: document.getElementById('donorName').value,
+                amount: document.getElementById('donorAmount').value,
+                purpose: document.getElementById('donorPurpose').value,
+                date: 'Just Now'
+            });
+            e.target.reset();
+            renderDonations();
+            showToast('Thank you! Your donation pledge is recorded.');
+        }
+
+        // --- Initialize App ---
+        window.onload = function () {
+            setChatTheme('ember');
+            renderAnnouncements();
+            renderSoulTracker();
+            renderNewMembers();
+            renderMedia();
+            renderGallery();
+            renderDonations();
+        };
+    </script>
+</body>
+</html>
